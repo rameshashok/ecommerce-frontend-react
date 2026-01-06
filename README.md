@@ -1,75 +1,153 @@
-# React + TypeScript + Vite
+# Modern Ecommerce Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React + TypeScript ecommerce application built with Vite and Tailwind CSS. Features product browsing, search, shopping cart, user authentication, and order management with seamless Spring Boot API integration.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🛍️ **Product Catalog** - Browse products with categories and search
+- 🔍 **Advanced Search** - Real-time product search with filters
+- 🛒 **Shopping Cart** - Add/remove items with quantity management
+- 🔐 **Authentication** - JWT-based login/signup system
+- 📦 **Order Management** - Place orders with inventory updates
+- 📱 **Responsive Design** - Mobile-friendly modern UI
+- 🎨 **Modern UI** - Gradient backgrounds, animations, and professional icons
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Frontend:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS v4
+- **State Management:** React Context API
+- **Authentication:** JWT tokens
+- **Icons:** Custom SVG icons
+- **Backend Integration:** REST API calls
 
-Note: This will impact Vite dev & build performances.
+## 📋 Prerequisites
 
-## Expanding the ESLint configuration
+- Node.js 18+
+- Spring Boot backend running on `http://localhost:8081`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Quick Start
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/rameshashok/ecommerce-frontend-react.git
+   cd ecommerce-frontend-react
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. **Start development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open in browser**
+   ```
+   http://localhost:5173
+   ```
+
+## 🔧 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+
+## 🌐 Backend Integration
+
+This frontend connects to a Spring Boot REST API with the following endpoints:
+
+- `POST /api/auth/signup` - User registration
+- `POST /api/auth/signin` - User login
+- `GET /api/products` - Get all products
+- `GET /api/products/search` - Search products
+- `GET /api/categories` - Get categories
+- `POST /api/orders` - Create order
+
+## 📱 Usage
+
+1. **Browse Products** - View products on the main page
+2. **Search** - Use the search bar to find specific products
+3. **Filter by Category** - Click categories in the sidebar
+4. **Add to Cart** - Click "Add to Cart" on any product
+5. **View Cart** - Click the cart icon in the header
+6. **Authentication** - Click "Sign In" to login or create account
+7. **Checkout** - Click "Checkout" in cart (requires authentication)
+
+## 🎨 Design Features
+
+- **Gradient Backgrounds** - Modern blue to purple gradients
+- **Smooth Animations** - Hover effects and transitions
+- **Professional Icons** - Custom SVG icons throughout
+- **Responsive Grid** - Adaptive product layout
+- **Loading States** - Beautiful loading animations
+- **Error Handling** - User-friendly error messages
+
+## 📂 Project Structure
+
+```
+src/
+├── components/     # Reusable UI components
+│   ├── Header.tsx
+│   ├── ProductCard.tsx
+│   ├── AuthModal.tsx
+│   └── CartModal.tsx
+├── context/        # React Context providers
+│   ├── AuthContext.tsx
+│   └── CartContext.tsx
+├── pages/          # Page components
+│   └── ProductsPage.tsx
+├── services/       # API service layer
+│   └── api.ts
+├── types/          # TypeScript interfaces
+│   └── index.ts
+└── App.tsx         # Main application component
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🔐 Authentication Flow
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. User clicks "Sign In" button
+2. Modal opens with login/signup form
+3. JWT token received and stored in localStorage
+4. User can access protected features (checkout)
+5. Token automatically included in API requests
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🛒 Shopping Cart Features
+
+- Add products with single click
+- Update quantities with +/- buttons
+- Remove items with trash icon
+- Real-time total calculation
+- Persistent cart state
+- Checkout with inventory updates
+
+## 🚀 Deployment
+
+1. **Build the project**
+   ```bash
+   npm run build
+   ```
+
+2. **Deploy the `dist` folder** to your hosting service
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🔗 Related Projects
+
+- [Ecommerce Backend API](https://github.com/rameshashok/ecommerce-backend) - Spring Boot REST API
+
+---
+
+**Built with ❤️ using React, TypeScript, and Tailwind CSS**
